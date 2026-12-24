@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1584, initial-scale=1.0" />
+    <title>jeszDev — LinkedIn Banner</title>
+    <style>
+      @font-face {
+        font-family: "Urbanist";
+        src: url("file:///C:/code/vue/portafolio-3D/public/fonts/urbanist-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Urbanist";
+        src: url("file:///C:/code/vue/portafolio-3D/public/fonts/urbanist-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Urbanist";
+        src: url("file:///C:/code/vue/portafolio-3D/public/fonts/urbanist-900.woff2") format("woff2");
+        font-weight: 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "ProFontWindows";
+        src: url("file:///C:/code/vue/portafolio-3D/public/fonts/pro-font-windows-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "ProFontWindows";
+        src: url("file:///C:/code/vue/portafolio-3D/public/fonts/pro-font-windows-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1584px;
+        height: 396px;
+        overflow: hidden;
+        background: #07090d;
+        font-family: "Urbanist", system-ui, sans-serif;
+        color: #f3f4f6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .banner {
+        position: relative;
+        width: 1584px;
+        height: 396px;
+        overflow: hidden;
+        background:
+          radial-gradient(620px 420px at 81% 52%, rgba(249, 115, 22, 0.2), rgba(249, 115, 22, 0.05) 45%, transparent 72%),
+          radial-gradient(500px 360px at 14% 85%, rgba(0, 134, 187, 0.14), transparent 70%),
+          radial-gradient(480px 300px at 46% 8%, rgba(249, 115, 22, 0.06), transparent 68%),
+          linear-gradient(125deg, #06080c 0%, #0a0c10 48%, #0d121d 100%);
+      }
+
+      /* Subtle architectural grid faded by radial mask */
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(ellipse 85% 95% at 62% 50%, #000 35%, transparent 98%);
+        mask-image: radial-gradient(ellipse 85% 95% at 62% 50%, #000 35%, transparent 98%);
+        pointer-events: none;
+      }
+
+      /* Subtle dotted texture accents in left safe zone (kept clear of content) */
+      .safe-accent {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 310px;
+        height: 396px;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .safe-orbit {
+        position: absolute;
+        left: -130px;
+        bottom: -155px;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        border: 1px solid rgba(249, 115, 22, 0.13);
+        box-shadow: inset 0 0 80px rgba(0, 134, 187, 0.08);
+      }
+
+      .safe-orbit-inner {
+        position: absolute;
+        left: -70px;
+        bottom: -95px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.08);
+      }
+
+      /* Dashed frame echoing og-image.webp */
+      .frame {
+        position: absolute;
+        inset: 14px;
+        border-radius: 18px;
+        border: 1px dashed rgba(249, 115, 22, 0.22);
+        pointer-events: none;
+      }
+
+      .corner {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-color: rgba(249, 115, 22, 0.72);
+        border-style: solid;
+      }
+      .corner.tl {
+        top: 13px;
+        left: 13px;
+        border-width: 2px 0 0 2px;
+        border-top-left-radius: 8px;
+      }
+      .corner.tr {
+        top: 13px;
+        right: 13px;
+        border-width: 2px 2px 0 0;
+        border-top-right-radius: 8px;
+      }
+      .corner.bl {
+        bottom: 13px;
+        left: 13px;
+        border-width: 0 0 2px 2px;
+        border-bottom-left-radius: 8px;
+      }
+      .corner.br {
+        bottom: 13px;
+        right: 13px;
+        border-width: 0 2px 2px 0;
+        border-bottom-right-radius: 8px;
+      }
+
+      /* Subtle diagonal light streak */
+      .streak {
+        position: absolute;
+        top: 0;
+        left: 1020px;
+        width: 1px;
+        height: 396px;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(249, 115, 22, 0.16) 28%,
+          rgba(249, 115, 22, 0.06) 72%,
+          transparent 100%
+        );
+        transform: rotate(18deg);
+        opacity: 0.65;
+        pointer-events: none;
+      }
+
+      /* Main content positioned safely outside LinkedIn's bottom-left avatar zone */
+      .content {
+        position: absolute;
+        left: 348px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        z-index: 2;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(249, 115, 22, 0.1);
+        border: 1px solid rgba(249, 115, 22, 0.36);
+        font-family: "ProFontWindows", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #ffedd5;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #f97316;
+        box-shadow: 0 0 10px rgba(249, 115, 22, 0.95);
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .wordmark {
+        font-family: "Urbanist", sans-serif;
+        font-weight: 900;
+        font-size: 86px;
+        line-height: 0.94;
+        letter-spacing: -0.03em;
+        color: #f3f4f6;
+        text-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
+      }
+
+      .wordmark .accent {
+        color: #f97316;
+      }
+
+      .domain-pill {
+        font-family: "ProFontWindows", monospace;
+        font-size: 16px;
+        color: rgba(254, 215, 170, 0.85);
+        letter-spacing: 0.04em;
+        padding-left: 16px;
+        border-left: 1px solid rgba(249, 115, 22, 0.4);
+        transform: translateY(-6px);
+      }
+
+      .tagline {
+        font-family: "Urbanist", sans-serif;
+        font-size: 22px;
+        font-weight: 400;
+        color: #b4bece;
+        letter-spacing: 0.015em;
+        margin-bottom: 24px;
+      }
+
+      .tagline strong {
+        color: #e5e7eb;
+        font-weight: 700;
+      }
+
+      /* Prominent Stack Row: Laravel + Vue.js */
+      .stack-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .stack-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 22px 12px 14px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, rgba(18, 24, 38, 0.94), rgba(10, 14, 22, 0.94));
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stack-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.9;
+      }
+
+      .stack-card.laravel {
+        border: 1px solid rgba(255, 45, 32, 0.36);
+      }
+      .stack-card.laravel::before {
+        background: radial-gradient(120px 80px at 14% 50%, rgba(255, 45, 32, 0.16), transparent 72%);
+      }
+
+      .stack-card.vue {
+        border: 1px solid rgba(65, 184, 131, 0.36);
+      }
+      .stack-card.vue::before {
+        background: radial-gradient(120px 80px at 14% 50%, rgba(65, 184, 131, 0.16), transparent 72%);
+      }
+
+      .stack-icon {
+        position: relative;
+        z-index: 1;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .stack-card.laravel .stack-icon {
+        background: rgba(255, 45, 32, 0.12);
+        border: 1px solid rgba(255, 45, 32, 0.25);
+      }
+
+      .stack-card.vue .stack-icon {
+        background: rgba(65, 184, 131, 0.12);
+        border: 1px solid rgba(65, 184, 131, 0.25);
+      }
+
+      .stack-meta {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .stack-name {
+        font-family: "Urbanist", sans-serif;
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.05;
+        color: #f9fafb;
+        letter-spacing: -0.01em;
+      }
+
+      .stack-role {
+        font-family: "ProFontWindows", monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: #9ca3af;
+        text-transform: uppercase;
+      }
+
+      .stack-plus {
+        font-family: "ProFontWindows", monospace;
+        font-size: 22px;
+        font-weight: 700;
+        color: rgba(249, 115, 22, 0.72);
+        padding: 0 2px;
+      }
+
+      /* Right-side terminal card echoing og-image.webp */
+      .terminal-card {
+        position: absolute;
+        right: 76px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 392px;
+        height: 274px;
+        border-radius: 20px;
+        background:
+          radial-gradient(240px 180px at 50% 44%, rgba(249, 115, 22, 0.18), transparent 72%),
+          linear-gradient(160deg, rgba(16, 22, 34, 0.96) 0%, rgba(8, 11, 18, 0.98) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow:
+          0 24px 64px rgba(0, 0, 0, 0.6),
+          0 0 60px rgba(249, 115, 22, 0.09),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 2;
+      }
+
+      .terminal-header {
+        height: 38px;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.015);
+      }
+
+      .dots {
+        display: flex;
+        gap: 7px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .dot.red {
+        background: #ff5f56;
+      }
+      .dot.yellow {
+        background: #ffbd2e;
+      }
+      .dot.green {
+        background: #27c93f;
+      }
+
+      .terminal-title {
+        font-family: "ProFontWindows", monospace;
+        font-size: 12px;
+        color: #7c8799;
+        letter-spacing: 0.04em;
+      }
+
+      .terminal-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 24px 18px;
+        gap: 14px;
+      }
+
+      .isotipo {
+        width: 112px;
+        height: 112px;
+        filter: drop-shadow(0 8px 24px rgba(249, 115, 22, 0.25));
+      }
+
+      .code-line {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: rgba(5, 7, 12, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        font-family: "ProFontWindows", monospace;
+        font-size: 14px;
+        color: #9ca3af;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        letter-spacing: 0.02em;
+      }
+
+      .code-prompt {
+        color: #f97316;
+      }
+      .code-key {
+        color: #cbd5e1;
+      }
+      .code-laravel {
+        color: #ff6b63;
+      }
+      .code-vue {
+        color: #41b883;
+      }
+      .cursor-block {
+        display: inline-block;
+        width: 8px;
+        height: 14px;
+        background: #f97316;
+        border-radius: 1px;
+        margin-left: 2px;
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <div class="grid"></div>
+
+      <div class="safe-accent">
+        <div class="safe-orbit"></div>
+        <div class="safe-orbit-inner"></div>
+      </div>
+
+      <div class="streak"></div>
+
+      <div class="frame"></div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <!-- Main Hero Content (safe from LinkedIn bottom-left profile avatar) -->
+      <div class="content">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>DESARROLLADOR FULL STACK</span>
+        </div>
+
+        <div class="brand-row">
+          <div class="wordmark">jesz<span class="accent">Dev</span></div>
+          <div class="domain-pill">jeszDev.dev</div>
+        </div>
+
+        <div class="tagline">
+          <strong>Backend escalable</strong>, APIs REST &amp; interfaces modernas
+        </div>
+
+        <div class="stack-row">
+          <!-- Laravel -->
+          <div class="stack-card laravel">
+            <div class="stack-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M23.642 5.43a.4.4 0 0 1 .014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.38.38 0 0 1-.188.326L9.93 23.949a.3.3 0 0 1-.066.027l-.024.01a.35.35 0 0 1-.192 0q-.016-.005-.03-.012q-.031-.01-.062-.025L.533 18.755a.38.38 0 0 1-.189-.326V2.974q0-.05.014-.098c.003-.012.01-.02.014-.032a.4.4 0 0 1 .023-.058c.004-.013.015-.022.023-.033l.033-.045l.037-.027q.02-.018.041-.034H.53L5.043.05a.38.38 0 0 1 .375 0L9.93 2.647h.002q.021.015.04.033l.038.027c.013.014.02.03.033.045c.008.011.02.021.025.033q.014.029.024.058c.003.011.01.021.013.032q.014.047.014.098v9.652l3.76-2.164V5.527q0-.05.013-.098q.007-.014.013-.032l.024-.059c.007-.012.018-.02.025-.033l.033-.043q.019-.017.037-.028q.02-.017.041-.032h.001l4.513-2.598a.38.38 0 0 1 .375 0l4.513 2.598c.016.01.027.021.042.031l.036.028l.034.044c.008.012.019.021.024.033a.3.3 0 0 1 .024.06q.01.015.015.032m-.74 5.032V6.179l-1.578.908l-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225l-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445l-.002-.003H5.04L5 16.169l-.035-.027l-.001-.002q-.018-.018-.031-.04q-.016-.016-.028-.036h-.002l-.02-.047c-.006-.016-.014-.027-.018-.043l-.008-.057q-.005-.02-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164l3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91l-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163l3.76 2.163l3.759-2.164zm-.376 4.978L16.21 7.087l-1.58-.907v4.283l2.182 1.256l1.58.908zm-8.65 9.654l5.514-3.148l2.756-1.572l-3.757-2.163l-4.323 2.489l-3.941 2.27z"
+                  fill="#FF2D20"
+                />
+              </svg>
+            </div>
+            <div class="stack-meta">
+              <span class="stack-name">Laravel</span>
+              <span class="stack-role">Backend · APIs</span>
+            </div>
+          </div>
+
+          <span class="stack-plus">+</span>
+
+          <!-- Vue.js -->
+          <div class="stack-card vue">
+            <div class="stack-icon">
+              <svg width="26" height="23" viewBox="0 0 256 221" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M204.8 0H256L128 220.8L0 0h97.92L128 51.2L157.44 0h47.36Z" fill="#41B883" />
+                <path d="M0 0l128 220.8L256 0h-51.2L128 132.48L50.56 0H0Z" fill="#41B883" />
+                <path d="M50.56 0L128 133.12L204.8 0h-47.36L128 51.2L97.92 0H50.56Z" fill="#35495E" />
+              </svg>
+            </div>
+            <div class="stack-meta">
+              <span class="stack-name">Vue.js</span>
+              <span class="stack-role">Frontend · SPA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right-side terminal isotipo card -->
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <div class="dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">~/jeszdev</span>
+        </div>
+
+        <div class="terminal-body">
+          <!-- Exact isotipo vector geometry from public/meta/favicon.svg -->
+          <svg class="isotipo" xmlns="http://www.w3.org/2000/svg" viewBox="12 28 124 94">
+            <defs>
+              <linearGradient id="isoOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fb923c" />
+                <stop offset="50%" stop-color="#f97316" />
+                <stop offset="100%" stop-color="#ea580c" />
+              </linearGradient>
+              <linearGradient id="isoWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#dbe3ef" />
+              </linearGradient>
+            </defs>
+            <rect x="34" y="42" width="19" height="19" rx="4.5" fill="url(#isoWhite)" />
+            <path
+              d="M 34 67 C 34 65, 52 65, 52 67 L 52 82 C 52 94, 43 103, 29 107 C 27 108, 26 105, 28 103 C 35 97, 40 91, 40 82 L 40 67 Z"
+              fill="url(#isoWhite)"
+            />
+            <path
+              d="M 67 55 C 69 52, 74 53, 76 56 L 102 75 C 105 77, 105 80, 102 82 L 76 101 C 74 104, 69 105, 67 102 C 65 99, 65 95, 68 93 L 89 78.5 L 68 64 C 65 62, 65 58, 67 55 Z"
+              fill="url(#isoOrange)"
+            />
+            <rect x="70" y="95" width="53" height="11.5" rx="5.75" fill="url(#isoOrange)" />
+          </svg>
+
+          <div class="code-line">
+            <span class="code-prompt">&gt;</span>
+            <span class="code-key">stack:</span>
+            <span class="code-laravel">laravel</span>
+            <span>+</span>
+            <span class="code-vue">vue</span>
+            <span class="cursor-block"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
