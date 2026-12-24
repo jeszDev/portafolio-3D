@@ -4,9 +4,11 @@ import { transitions } from "../../../animations";
 import { t } from "../../../i18n/utils/translate";
 import Mail from "../../../components/icons/Mail.vue";
 import Github from "../../../components/icons/Github.vue";
+import Linkedin from "../../../components/icons/Linkedin.vue";
 import ArrowRight from "../../../components/icons/ArrowRight.vue";
 
 const EMAIL = "contacto@jeszdev.dev";
+const LINKEDIN_URL = "https://www.linkedin.com/in/jessie-canchola/";
 
 const contactElement = ref<HTMLElement | null>(null);
 const copied = ref(false);
@@ -48,6 +50,27 @@ onUnmounted(() => {
       <h2 class="contact-title" v-html="t('lets-work-together')"></h2>
 
       <div class="contact-cards">
+        <a
+          :href="LINKEDIN_URL"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-card"
+          data-sound="click"
+          data-hoversound="hover"
+          data-cursor="circle-white"
+        >
+          <div class="card-icon">
+            <Linkedin />
+          </div>
+          <div class="card-info">
+            <span class="card-label">{{ t("linkedin-label") }}</span>
+            <span class="card-value">in/jessie-canchola</span>
+          </div>
+          <div class="card-action">
+            <ArrowRight class="card-arrow" />
+          </div>
+        </a>
+
         <div
           class="contact-card email-card"
           :class="{ 'is-copied': copied }"
@@ -73,39 +96,26 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <div class="social-grid">
-          <a
-            href="https://github.com/jeszDev"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-card"
-            data-sound="click"
-            data-hoversound="hover"
-            data-cursor="circle-white"
-          >
-            <div class="card-icon">
-              <Github />
-            </div>
-            <div class="card-info">
-              <span class="card-label">{{ t("github-label") }}</span>
-              <span class="card-value">github.com/jeszDev</span>
-            </div>
-            <div class="card-action">
-              <ArrowRight class="card-arrow" />
-            </div>
-          </a>
-          
-          <!-- <a href="https://linkedin.com/in/tu-perfil" target="_blank" class="contact-card social-card">
-            <div class="card-icon"><Linkedin /></div>
-            <div class="card-info">
-              <span class="card-label">LinkedIn</span>
-              <span class="card-value">Jessie Canchola</span>
-            </div>
-            <div class="card-action">
-              <ArrowRight class="card-arrow" />
-            </div>
-          </a> -->
-        </div>
+        <a
+          href="https://github.com/jeszDev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-card"
+          data-sound="click"
+          data-hoversound="hover"
+          data-cursor="circle-white"
+        >
+          <div class="card-icon">
+            <Github />
+          </div>
+          <div class="card-info">
+            <span class="card-label">{{ t("github-label") }}</span>
+            <span class="card-value">github.com/jeszDev</span>
+          </div>
+          <div class="card-action">
+            <ArrowRight class="card-arrow" />
+          </div>
+        </a>
       </div>
     </div>
   </div>
@@ -239,6 +249,7 @@ onUnmounted(() => {
 
     .card-icon {
       color: var(--color-orange-400);
+      --icon-color: var(--color-orange-400);
       background: rgba(249, 115, 22, 0.12);
       border-color: rgba(249, 115, 22, 0.3);
     }
@@ -246,6 +257,7 @@ onUnmounted(() => {
     .card-arrow {
       transform: translateX(4px);
       color: var(--color-orange-400);
+      --icon-color: var(--color-orange-400);
     }
   }
 
@@ -270,6 +282,7 @@ onUnmounted(() => {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.06);
     color: #cbd5e1;
+    --icon-color: #cbd5e1;
     transition: all 0.25s ease;
     flex-shrink: 0;
 
@@ -326,6 +339,7 @@ onUnmounted(() => {
       width: 18px;
       height: 18px;
       color: var(--color-text-300);
+      --icon-color: var(--color-text-300);
       transition: transform 0.25s ease, color 0.25s ease;
     }
   }
@@ -339,48 +353,6 @@ onUnmounted(() => {
   50% {
     opacity: 0.4;
     transform: scale(0.85);
-  }
-}
-
-.social-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
-
-  .contact-card {
-    width: 100%; // Siempre ocupa el ancho completo, alineado con el correo
-  }
-
-  // En móvil (pantallas chicas), si hay 2 o más redes, se colocan en 2 columnas
-  @media (max-width: 767px) {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-
-    .contact-card {
-      padding: 0.55rem 0.65rem;
-      gap: 0.5rem;
-
-      .card-icon {
-        width: 34px;
-        height: 34px;
-      }
-
-      .card-info .card-value {
-        font-size: 0.78rem;
-      }
-
-      // En móvil ocultamos la flecha pequeña para darle más espacio al texto
-      .card-action {
-        display: none;
-      }
-    }
-  }
-
-  // En escritorio, siempre se apilan en una columna limpia a la izquierda
-  @include mixins.mq("md") {
-    display: flex;
-    flex-direction: column;
   }
 }
 </style>
