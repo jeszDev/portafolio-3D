@@ -18,6 +18,7 @@ Built with **Vue 3**, **TypeScript**, and **Vite**. Motion via **GSAP** and **Le
 - **Projects**: `src/content/projects/{es,en}/<slug>.ts` — copy, tags, media, links. Slugs must align with `projectIds` in `src/content/projects/index.ts`.
 - **Previews / listing**: `src/content/projects/previews/`.
 - **Tags**: variants and labels live in `src/components/tagVariants.ts` (used by `Tag.vue` and content types).
+- **Brand assets**: editable LinkedIn banner source and PowerShell export instructions live in [brand/README.md](brand/README.md).
 
 ## Stack (high level)
 
