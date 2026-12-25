@@ -32,12 +32,15 @@ import AppearingText from "../../../components/AppearingText.vue";
   overflow: hidden;
 
   &-content {
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     height: 46%;
+    padding-top: var(--height-header);
 
     @include mixins.landscape {
+      align-items: center;
       height: 100%;
+      padding-top: 0;
 
       @include mixins.mq("md") {
         padding-bottom: 30%;
